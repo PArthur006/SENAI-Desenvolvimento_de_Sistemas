@@ -166,3 +166,90 @@ O objetivo de uma rede é conectar dispositivos (clientes e servidores) para com
 ---
 ---
 
+## Codificação e Clean Code
+
+O código-fonte é o conjunto de instruções escritas para serem traduzidas e executadas pelo computador. Como o desenvolvimento profissional é feito em equipe, escrever código que apenas "funciona" não basta: aplicar **Clean Code** (Código Limpo) garante que outros desenvolvedores entendam, revisem e mantenham o sistema com segurança e baixo custo.
+
+---
+
+### Estrutura Base de um Código-Fonte
+
+Independentemente da linguagem (C#, Python, Java), os programas estruturados são construídos sobre os mesmos blocos fundamentais:
+
+* **Comandos (*Statements*):** Instruções individuais que mandam a máquina executar uma ação.
+* **Variáveis e Constantes:** Espaços na memória usados para guardar valores que mudam ou que permanecem fixos durante a execução.
+* **Estruturas Condicionais:** Tomadas de decisão (`if/else`, `switch/case`) que desviam o fluxo do programa conforme testes lógicos.
+* **Laços de Repetição (*Loops*):** Estruturas (`for`, `foreach`, `while`) que repetem tarefas sem necessidade de duplicar linhas de código.
+* **Sub-rotinas (Funções e Métodos):** Blocos isolados de lógica que recebem entradas (parâmetros), processam algo e devolvem um resultado.
+* **Indentação e Hierarquia:** Organização visual por recuos e blocos (`{}`), deixando claro onde cada escopo começa e termina.
+
+---
+
+### Princípios de Clean Code na Prática
+
+As práticas de código limpo existem para reduzir o esforço mental na hora de ler o código e evitar bugs em manutenções:
+
+* **Nomes Claros e Autodocumentados:** Classes, métodos e variáveis devem revelar exatamente o que fazem, sem abreviações misteriosas (troque `int d;` por `int diasAteVencimento;`). Siga a convenção da linguagem — no C#, usa-se `camelCase` para variáveis/parâmetros e `PascalCase` para classes e métodos.
+* **Fim dos Números Mágicos (*Magic Numbers*):** Nunca deixe números soltos sem explicação no meio da lógica (ex.: `valor * 0.15`). Guarde esses valores em constantes com nomes claros (`TaxaServicoPadrao`).
+* **DRY (*Don't Repeat Yourself*):** Se você copiou e colou a mesma lógica em dois lugares diferentes, extraia-a para um método único reutilizável.
+* **Responsabilidade Única:** Cada função deve fazer apenas uma coisa bem feita. Se um método valida dados, calcula imposto e salva no banco ao mesmo tempo, quebre-o em métodos menores.
+* **Comentários Racionais:** Código bom explica **o que** faz por meio dos próprios nomes. Se você precisa escrever um comentário para explicar uma linha confusa, refatore o código em vez de comentá-lo. Use comentários apenas para explicar o **porquê** de uma decisão atípica de negócio ou restrição técnica.
+* **Ocultamento de Informação (*Information Hiding*):** Proteja o estado interno das classes usando modificadores restritivos (`private`), expondo apenas os métodos públicos estritamente necessários para quem vai consumir aquela classe.
+
+---
+
+### Exemplo Prático em C#
+
+#### Código com Débito Técnico (Anti-Pattern)
+
+```csharp
+// Exemplo degradado: nomes genéricos, magic numbers e comentários óbvios
+public class Proc
+{
+    public double Calc(double v, int t)
+    {
+        // Se t for 1 soma 15 por cento
+        if (t == 1)
+        {
+            return v + (v * 0.15); // 0.15 é taxa de serviço
+        }
+        return v;
+    }
+}
+```
+
+#### Código Refatorado com Clean Code
+
+```csharp
+namespace ServicosFinanceiros
+{
+    // Nomes expressam claramente a intenção de negócio
+    public class CalculadoraTaxaServico
+    {
+        private const double TaxaServicoPadrao = 0.15;
+
+        public double AplicarTaxaSeElegivel(double valorBase, bool possuiContratoEspecial)
+        {
+            if (possuiContratoEspecial)
+            {
+                return CalcularValorComTaxa(valorBase);
+            }
+
+            return valorBase;
+        }
+
+        private double CalcularValorComTaxa(double valorBase)
+        {
+            return valorBase + (valorBase * TaxaServicoPadrao);
+        }
+    }
+}
+```
+
+### O que melhorou?
+
+- Substituição de nomes crípticos (`Proc`, `Calc`, etc) por identificadores autoexplicativos.
+- Remoção do número mágico `0.15`, encapsulado na constante `TaxaServicoPadrao`.
+- Troca do parâmetro numérico genérico `int t` por um booleano direto (`possContratoEspecial`).
+- Isolamento da matemática em um método privado (`CalcularValorComTaxa`), respeitando a responsabilidade única e dispensando comentários redundantes.
+
