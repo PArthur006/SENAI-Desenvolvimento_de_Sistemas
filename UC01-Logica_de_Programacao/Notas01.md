@@ -2,6 +2,40 @@
 
 > 29/11/2026
 
+
+- [Unidade Curricular 01 - Lógica de Programação](#unidade-curricular-01---lógica-de-programação)
+  - [Legislação e Propriedade Intelectual na Engenharia de Software](#legislação-e-propriedade-intelectual-na-engenharia-de-software)
+    - [Como a Propriedade Intelectual é Dividida](#como-a-propriedade-intelectual-é-dividida)
+    - [Como o Software é Protegido no Brasil](#como-o-software-é-protegido-no-brasil)
+      - [Órgãos de Registro e Fiscalização](#órgãos-de-registro-e-fiscalização)
+    - [Modelos de Licenciamento e Acesso ao Código](#modelos-de-licenciamento-e-acesso-ao-código)
+    - [Contratos e Cuidados Práticos para Desenvolvedores](#contratos-e-cuidados-práticos-para-desenvolvedores)
+      - [Regras de Ouro no Dia a Dia](#regras-de-ouro-no-dia-a-dia)
+  - [Fundamentos do Software na Engenharia de Software](#fundamentos-do-software-na-engenharia-de-software)
+    - [Artefatos de Software](#artefatos-de-software)
+    - [As Camadas da Engenharia de Software](#as-camadas-da-engenharia-de-software)
+    - [Classificação dos Softwares em Relação ao Hardware](#classificação-dos-softwares-em-relação-ao-hardware)
+    - [Softwares Aplicativos: Prateleira vs. Sob Medida](#softwares-aplicativos-prateleira-vs-sob-medida)
+    - [Visão Prática para Desenvolvedores](#visão-prática-para-desenvolvedores)
+  - [Fundamentos de Sistemas Operacionais e Redes de Computadores](#fundamentos-de-sistemas-operacionais-e-redes-de-computadores)
+    - [Como o Sistema Operacional Funciona](#como-o-sistema-operacional-funciona)
+      - [Os Dois Papéis Principais do SO](#os-dois-papéis-principais-do-so)
+      - [Arquitetura Interna](#arquitetura-interna)
+      - [Arquitetura de Processadores (32 bits vs. 64 bits)](#arquitetura-de-processadores-32-bits-vs-64-bits)
+    - [Fundamentos de Redes de Computadores](#fundamentos-de-redes-de-computadores)
+      - [Meios de Transmissão](#meios-de-transmissão)
+      - [Topologias de Rede (Como os Cabos e Nós se Conectam)](#topologias-de-rede-como-os-cabos-e-nós-se-conectam)
+    - [Classificação das Redes por Alcance Geográfico](#classificação-das-redes-por-alcance-geográfico)
+    - [Aplicação Prática no Dia a Dia do Desenvolvedor](#aplicação-prática-no-dia-a-dia-do-desenvolvedor)
+  - [Codificação e Clean Code](#codificação-e-clean-code)
+    - [Estrutura Base de um Código-Fonte](#estrutura-base-de-um-código-fonte)
+    - [Princípios de Clean Code na Prática](#princípios-de-clean-code-na-prática)
+    - [Exemplo Prático em C#](#exemplo-prático-em-c)
+      - [Código com Débito Técnico (Anti-Pattern)](#código-com-débito-técnico-anti-pattern)
+      - [Código Refatorado com Clean Code](#código-refatorado-com-clean-code)
+    - [O que melhorou?](#o-que-melhorou)
+
+
 ## Legislação e Propriedade Intelectual na Engenharia de Software
 
 A Propriedade Intelectual (PI) é o escudo jurídico que protege o tempo, o dinheiro e o esforço criativo investidos na criação de software. No mercado de tecnologia, ela define quem é o dono real do código-fonte, impede a pirataria e estabelece as regras de como um sistema pode ser vendido, compartilhado ou modificado.
