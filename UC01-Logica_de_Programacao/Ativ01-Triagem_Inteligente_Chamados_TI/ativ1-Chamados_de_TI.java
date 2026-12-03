@@ -5,7 +5,7 @@ class TriagemChamados {
         Scanner scanner = new Scanner(System.in);
         String continuar = "S";
 
-        // Laço de repetição (comparando String de forma segura)
+        // Laço de repetição
         while (continuar.equalsIgnoreCase("S")) {
             System.out.println("=======================================");
             System.out.println("      TRIAGEM DE CHAMADOS DE TI        ");
@@ -23,12 +23,11 @@ class TriagemChamados {
             System.out.print("Nível de URGÊNCIA (1=Baixa, 2=Média, 3=Alta): ");
             int urgencia = scanner.nextInt();
             
-            // Consumir a quebra de linha (Enter) que sobra após o nextInt()
             scanner.nextLine(); 
             
             String prioridade = "";
             
-            // PROCESSAMENTO E REGRAS LÓGICAS (Álgebra Booleana)
+            // PROCESSAMENTO E REGRAS LÓGICAS
             if (impacto == 3 && urgencia == 3) {
                 prioridade = "CRÍTICA";
             } else if (impacto == 3 || urgencia == 3) {

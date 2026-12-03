@@ -24,7 +24,7 @@ inicio
       escreval("=======================================")
       escreval("")
       
-      // ENTRADA DE DADOS COM QUEBRA DE LINHA FORÇADA
+      // ENTRADA DE DADOS
       escreva("Nome do solicitante: ")
       leia(nomeSolicitante)
       escreval("")
@@ -65,7 +65,6 @@ inicio
       escreval(">> PRIORIDADE DO CHAMADO: ", prioridade, " <<")
       escreval("---------------------------------------")
       
-      // PERGUNTA DE CONTROLE DO LAÇO
       escreval("")
       escreva("Deseja analisar um novo chamado? (S/N): ")
       leia(continuar)
