@@ -1,5 +1,7 @@
 # Unidade Curricular 01 - Lógica de Programação
 
+> Parte 1 - Introdução à Engenharia de Software
+
 > 29/11/2026
 
 
